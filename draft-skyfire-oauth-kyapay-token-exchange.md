@@ -64,6 +64,7 @@ normative:
 
 informative:
   RFC6749:
+  RFC7942:
   RFC6750:
   RFC6755:
   RFC7523:
@@ -126,7 +127,7 @@ informative:
 This specification describes how KYAPay tokens can be exchanged for
 OAuth access tokens
 to dynamically grant agents access to resources they need
-to accomplish their mission.
+to accomplish their tasks.
 
 
 --- middle
@@ -138,12 +139,12 @@ KYAPay tokens {{I-D.skyfire-oauth-kyapay-token}}
 are used by agents to identify themselves,
 the principal they are acting on behalf of,
 their payment capabilities,
-their authorized scope of action or mission,
+their authorized scope of action,
 and their intended audience.
-Agents may need access to resources to accomplish their mission.
+Agents may need access to resources to accomplish their tasks.
 This specification describes how an agent can present a KYAPay token
 to obtain an OAuth access token granting access to a resource
-that it needs to accomplish its mission.
+that it needs to accomplish its task.
 
 
 ## Use Cases for KYAPay Token Exchange
@@ -157,7 +158,7 @@ and extracts claims associated with the human principal, such as email addresses
 The authorization server then performs a token exchange,
 swapping the KYA token for a standard OAuth Access Token,
 which the agent subsequently uses to interact with the target service.
-Crucially, this architecture allows the service to know
+This architecture allows the service to know
 that the agent is acting on behalf of the user,
 making it possible to differentiate between
 direct, human-present sessions and human-initiated, agentic sessions
@@ -167,7 +168,6 @@ One example use case is to exchange a KYAPay token for an OAuth access token
 for a Model Context Protocol {{MCP}} service
 when the agent needs to use the MCP service to accomplish its goals.
 
-Early production deployments of KYAPay tokens are described at https://kyapay.org.
 
 
 # Conventions and Definitions
@@ -223,11 +223,10 @@ and using it with the protected resource are:
 1. The client uses the access token to make an HTTP resource request to the resource.
 1. The resource responds to the resource request providing the requested information.
 
-Note that the ability to use information in the KYAPay token
-to dynamically provision access to the resource by the agent is critical
-to enable seamless agentic access to resources for the user.
-This obviates the need to pre-provision an account for the user at every resource
-that their agent might access -- a process that would not scale.
+Using information in the KYAPay token
+to provision access to the resource dynamically
+means that no account needs to be pre-provisioned for the user at each resource
+that their agent might access.
 
 
 # Direct KYAPay Token Exchange Method
@@ -255,7 +254,7 @@ so the Client ID always has four parts separated by "|".
 
 An example such Client ID value is:
 
-    kyapay:https://app.skyfire.xyz|https://app.skyfire.xyz|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
+    kyapay:https://issuer.example.com|https://issuer.example.com|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
 
 This requires the authorization server to recognize and accept these Client IDs
 without client pre-registration (as described in {{Section 2 of RFC6749}})
@@ -293,7 +292,7 @@ to perform a direct KYAPay token exchange for an access token:
     Content-Type: application/x-www-form-urlencoded
 
     grant_type=urn:ietf:params:oauth:grant-type:token-exchange
-    &client_id=kyapay:https://app.skyfire.xyz|https://app.skyfire.xyz|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
+    &client_id=kyapay:https://issuer.example.com|https://issuer.example.com|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
     &subject_token=*KYAPay Token*
     &subject_token_type=urn:ietf:params:oauth:token-type:kyapay
     &resource=https://mcp.acme.example/
@@ -405,31 +404,31 @@ An example decoded JWT Claims Set for a KYAPay token is:
 
     {
       "env": "production",
-      "ori": "https://app.skyfire.xyz",
-      "itg": "cursor-agent",
+      "ori": "https://issuer.example.com",
+      "itg": "example-agent",
       "tsi": "886eef79-4d90-4b8d-81f0-ce5c6c7dac13",
-      "tdm": "auth101.dev",
+      "tdm": "mcp.acme.example",
       "hid": {
 	"id": "ed0f64ef-3c7b-4df2-8d91-db3c4fb8c80b",
-	"email": "example@skyfire.xyz",
-	"verifier": "https://app.skyfire.xyz",
+	"email": "user@example.com",
+	"verifier": "https://issuer.example.com",
 	"verified": true
       },
       "aid": {
         "id": "7d889702-7b6a-46cb-9bdd-10e83d17b18d",
 	"name": "Buyer 1",
-	"creation_ip": "12.50.206.98"
+	"creation_ip": "198.51.100.7"
       },
       "apd": {
 	"id": "a283ced5-95be-4abe-81aa-51552e8876ad",
-	"name": "E2E Test Org 1",
-	"email": "example@skyfire.xyz",
-	"verifier": "https://app.skyfire.xyz",
+	"name": "Example Agent Platform",
+	"email": "platform@example.com",
+	"verifier": "https://issuer.example.com",
 	"verified": true
       },
       "scope": "xyz pdq",
       "iat": 1782245616,
-      "iss": "https://app.skyfire.xyz",
+      "iss": "https://issuer.example.com",
       "jti": "019ef61d-eb8f-759b-9302-d998b294fcc9",
       "aud": "886eef79-4d90-4b8d-81f0-ce5c6c7dac13",
       "sub": "8fa1438f-8dd0-4e91-abb8-888cdbeb6d5d",
@@ -500,11 +499,33 @@ established by {{RFC8414}}.
 
 --- back
 
+# Implementation Status
+{: numbered="false"}
+
+[[ to be removed by the RFC Editor before publication as an RFC ]]
+
+This section records known implementations, as described in {{RFC7942}}.
+Early production deployments of KYAPay tokens are described at https://kyapay.org.
+
+
+# Acknowledgments
+{: numbered="false"}
+
+We would like to thank
+Philippe Dellaert,
+and
+Jean Diaconu
+for their contributions to the specification.
+
 
 # Document History
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-04
+
+* Replaced pitch language with engineering language.
 
 -03
 
