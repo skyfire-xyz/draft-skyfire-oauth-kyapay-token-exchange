@@ -5,12 +5,12 @@
 Web Authorization Protocol                                    A. Agarwal
 Internet-Draft                                      Skyfire Systems Inc.
 Intended status: Standards Track                                M. Jones
-Expires: 6 May 2027                               Self-Issued Consulting
+Expires: 5 July 2027                              Self-Issued Consulting
                                                             A. Hingnikar
                                                                   WorkOS
                                                               J. Hickman
                                                                      Ory
-                                                         2 November 2026
+                                                          1 January 2027
 
 
                          KYAPay Token Exchange
@@ -20,7 +20,7 @@ Abstract
 
    This specification describes how KYAPay tokens can be exchanged for
    OAuth access tokens to dynamically grant agents access to resources
-   they need to accomplish their mission.
+   they need to accomplish their tasks.
 
 About This Document
 
@@ -51,11 +51,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 5 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -91,6 +91,7 @@ Table of Contents
    12. References
      12.1.  Normative References
      12.2.  Informative References
+   Implementation Status
    Document History
    Contributors
    Authors' Addresses
@@ -99,12 +100,11 @@ Table of Contents
 
    KYAPay tokens [I-D.skyfire-oauth-kyapay-token] are used by agents to
    identify themselves, the principal they are acting on behalf of,
-   their payment capabilities, their authorized scope of action or
-   mission, and their intended audience.  Agents may need access to
-   resources to accomplish their mission.  This specification describes
-   how an agent can present a KYAPay token to obtain an OAuth access
-   token granting access to a resource that it needs to accomplish its
-   mission.
+   their payment capabilities, their authorized scope of action, and
+   their intended audience.  Agents may need access to resources to
+   accomplish their tasks.  This specification describes how an agent
+   can present a KYAPay token to obtain an OAuth access token granting
+   access to a resource that it needs to accomplish its task.
 
 1.1.  Use Cases for KYAPay Token Exchange
 
@@ -116,18 +116,15 @@ Table of Contents
    associated with the human principal, such as email addresses.  The
    authorization server then performs a token exchange, swapping the KYA
    token for a standard OAuth Access Token, which the agent subsequently
-   uses to interact with the target service.  Crucially, this
-   architecture allows the service to know that the agent is acting on
-   behalf of the user, making it possible to differentiate between
-   direct, human-present sessions and human-initiated, agentic sessions
-   for authorization, auditing, and security purposes.
+   uses to interact with the target service.  This architecture allows
+   the service to know that the agent is acting on behalf of the user,
+   making it possible to differentiate between direct, human-present
+   sessions and human-initiated, agentic sessions for authorization,
+   auditing, and security purposes.
 
    One example use case is to exchange a KYAPay token for an OAuth
    access token for a Model Context Protocol [MCP] service when the
    agent needs to use the MCP service to accomplish its goals.
-
-   Early production deployments of KYAPay tokens are described at
-   https://kyapay.org.
 
 2.  Conventions and Definitions
 
@@ -197,12 +194,10 @@ Table of Contents
    8.  The resource responds to the resource request providing the
        requested information.
 
-   Note that the ability to use information in the KYAPay token to
-   dynamically provision access to the resource by the agent is critical
-   to enable seamless agentic access to resources for the user.  This
-   obviates the need to pre-provision an account for the user at every
-   resource that their agent might access -- a process that would not
-   scale.
+   Using information in the KYAPay token to provision access to the
+   resource dynamically means that no account needs to be pre-
+   provisioned for the user at each resource that their agent might
+   access.
 
 4.  Direct KYAPay Token Exchange Method
 
@@ -215,13 +210,12 @@ Table of Contents
    string literal "|", - the apd claim's id value, - the string literal
    "|", and - the aid claim's id value.
 
-   If the KYAPay token has no ori claim, or no apd claim, the
-   corresponding part is the empty string, so the Client ID always has
-   four parts separated by "|".
+   If the KYAPay token has no ori claim, that part is the empty string,
+   so the Client ID always has four parts separated by "|".
 
    An example such Client ID value is:
 
-kyapay:https://app.skyfire.xyz|https://app.skyfire.xyz|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
+kyapay:https://issuer.example.com|https://issuer.example.com|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
 
    This requires the authorization server to recognize and accept these
    Client IDs without client pre-registration (as described in Section 2
@@ -268,7 +262,7 @@ Host: as.example.com
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=urn:ietf:params:oauth:grant-type:token-exchange
-&client_id=kyapay:https://app.skyfire.xyz|https://app.skyfire.xyz|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
+&client_id=kyapay:https://issuer.example.com|https://issuer.example.com|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
 &subject_token=*KYAPay Token*
 &subject_token_type=urn:ietf:params:oauth:token-type:kyapay
 &resource=https://mcp.acme.example/
@@ -282,14 +276,14 @@ grant_type=urn:ietf:params:oauth:grant-type:token-exchange
    [I-D.ietf-oauth-client-id-metadata-document].  This method uses the
    CIMD URL as the Client ID.
 
-   As described in Section 8.2 of
+   As described in Section 5 of
    [I-D.ietf-oauth-client-id-metadata-document] (Client Authentication),
    clients that are capable of maintaining private key material and
    performing client authentication SHOULD do so with an acceptable
    method, such as the private_key_jwt [OpenID.Core] [RFC7523] client
-   authentication method.  Otherwise, the "none" client authentication
-   method [RFC7591] is used, and the client_id parameter is the CIMD
-   URL.
+   authentication method, as updated by [RFC10070].  Otherwise, the
+   "none" client authentication method [RFC7591] is used, and the
+   client_id parameter is the CIMD URL.
 
    The token exchange uses [RFC8693] and is performed as follows:
 
@@ -386,30 +380,31 @@ grant_type=urn:ietf:params:oauth:grant-type:token-exchange
 
    {
      "env": "production",
-     "ori": "https://app.skyfire.xyz",
-     "itg": "cursor-agent",
+     "ori": "https://issuer.example.com",
+     "itg": "example-agent",
      "tsi": "886eef79-4d90-4b8d-81f0-ce5c6c7dac13",
-     "tdm": "auth101.dev",
+     "tdm": "mcp.acme.example",
      "hid": {
-       "email": "example@skyfire.xyz",
-       "verifier": "https://app.skyfire.xyz",
+       "id": "ed0f64ef-3c7b-4df2-8d91-db3c4fb8c80b",
+       "email": "user@example.com",
+       "verifier": "https://issuer.example.com",
        "verified": true
      },
      "aid": {
        "id": "7d889702-7b6a-46cb-9bdd-10e83d17b18d",
        "name": "Buyer 1",
-       "creation_ip": "12.50.206.98"
+       "creation_ip": "198.51.100.7"
      },
      "apd": {
        "id": "a283ced5-95be-4abe-81aa-51552e8876ad",
-       "name": "E2E Test Org 1",
-       "email": "example@skyfire.xyz",
-       "verifier": "https://app.skyfire.xyz",
+       "name": "Example Agent Platform",
+       "email": "platform@example.com",
+       "verifier": "https://issuer.example.com",
        "verified": true
      },
      "scope": "xyz pdq",
      "iat": 1782245616,
-     "iss": "https://app.skyfire.xyz",
+     "iss": "https://issuer.example.com",
      "jti": "019ef61d-eb8f-759b-9302-d998b294fcc9",
      "aud": "886eef79-4d90-4b8d-81f0-ce5c6c7dac13",
      "sub": "8fa1438f-8dd0-4e91-abb8-888cdbeb6d5d",
@@ -493,9 +488,9 @@ grant_type=urn:ietf:params:oauth:grant-type:token-exchange
    [I-D.ietf-oauth-client-id-metadata-document]
               Parecki, A. and E. Smith, "OAuth Client ID Metadata
               Document", Work in Progress, Internet-Draft, draft-ietf-
-              oauth-client-id-metadata-document-02, 6 July 2026,
+              oauth-client-id-metadata-document-03, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-oauth-
-              client-id-metadata-document-02>.
+              client-id-metadata-document-03>.
 
    [I-D.ietf-oauth-identity-assertion-authz-grant]
               Parecki, A., McGuinness, K., and B. Campbell, "Identity
@@ -508,9 +503,9 @@ grant_type=urn:ietf:params:oauth:grant-type:token-exchange
    [I-D.skyfire-oauth-kyapay-token]
               Agarwal, A. and M. B. Jones, "KYAPay Token", Work in
               Progress, Internet-Draft, draft-skyfire-oauth-kyapay-
-              token-02, 1 October 2026,
+              token-04, 15 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-skyfire-
-              oauth-kyapay-token-02>.
+              oauth-kyapay-token-04>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -592,14 +587,46 @@ grant_type=urn:ietf:params:oauth:grant-type:token-exchange
               RFC 7591, DOI 10.17487/RFC7591, July 2015,
               <https://www.rfc-editor.org/rfc/rfc7591>.
 
+   [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
+              Code: The Implementation Status Section", BCP 205,
+              RFC 7942, DOI 10.17487/RFC7942, July 2016,
+              <https://www.rfc-editor.org/rfc/rfc7942>.
+
    [RFC9449]  Fett, D., Campbell, B., Bradley, J., Lodderstedt, T.,
               Jones, M., and D. Waite, "OAuth 2.0 Demonstrating Proof of
               Possession (DPoP)", RFC 9449, DOI 10.17487/RFC9449,
               September 2023, <https://www.rfc-editor.org/rfc/rfc9449>.
 
+   [RFC10070] Jones, M.B., Campbell, B., Mortimore, C., and F. Skokan,
+              "Updates to OAuth 2.0 JSON Web Token (JWT) Client
+              Authentication and Assertion-Based Authorization Grants",
+              RFC 10070, DOI 10.17487/RFC10070, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10070>.
+
+Implementation Status
+
+   [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+   This section records known implementations, as described in
+   [RFC7942].  Early production deployments of KYAPay tokens are
+   described at https://kyapay.org.
+
 Document History
 
    [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+   -03
+
+   *  Updated the Client ID Metadata Document section reference for -03.
+
+   *  Added the required hid.id sub-claim to the example KYAPay token.
+
+   *  Removed the case of a KYAPay token with no apd claim from the
+      direct method's Client ID, since apd is REQUIRED in KYA and KYA-
+      PAY tokens.
+
+   *  Cited RFC 10070, which updates the audience rules of RFC 7523 for
+      private_key_jwt client authentication.
 
    -02
 

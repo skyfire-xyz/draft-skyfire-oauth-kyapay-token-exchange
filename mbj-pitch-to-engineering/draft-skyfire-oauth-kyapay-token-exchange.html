@@ -13,7 +13,7 @@
        This specification describes how KYAPay tokens can be exchanged for
 OAuth access tokens
 to dynamically grant agents access to resources they need
-to accomplish their mission. 
+to accomplish their tasks. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="agent" name="keyword">
@@ -25,17 +25,17 @@ to accomplish their mission.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.9.0
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.3
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-skyfire-oauth-kyapay-token-exchange.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1051,11 +1051,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">KYAPay Token Exchange</td>
-<td class="right">November 2026</td>
+<td class="right">January 2027</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Agarwal, et al.</td>
-<td class="center">Expires 12 May 2027</td>
+<td class="center">Expires 5 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,12 +1068,12 @@ svg {
 <dd class="internet-draft">draft-skyfire-oauth-kyapay-token-exchange-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-08" class="published">8 November 2026</time>
+<time datetime="2027-01-01" class="published">1 January 2027</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-12">12 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-05">5 July 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1101,7 +1101,7 @@ svg {
 <p id="section-abstract-1">This specification describes how KYAPay tokens can be exchanged for
 OAuth access tokens
 to dynamically grant agents access to resources they need
-to accomplish their mission.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+to accomplish their tasks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1133,7 +1133,7 @@ to accomplish their mission.<a href="#section-abstract-1" class="pilcrow">¶</a>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 12 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 5 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1142,7 +1142,7 @@ to accomplish their mission.<a href="#section-abstract-1" class="pilcrow">¶</a>
 <a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
         </h2>
 <p id="section-boilerplate.2-1">
-            Copyright (c) 2026 IETF Trust and the persons identified as the
+            Copyright (c) 2027 IETF Trust and the persons identified as the
             document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.2-2">
             This document is subject to BCP 78 and the IETF Trust's Legal
@@ -1238,13 +1238,16 @@ to accomplish their mission.<a href="#section-abstract-1" class="pilcrow">¶</a>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-document-history" class="internal xref">Document History</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-implementation-status" class="internal xref">Implementation Status</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-document-history" class="internal xref">Document History</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.15.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1259,12 +1262,12 @@ to accomplish their mission.<a href="#section-abstract-1" class="pilcrow">¶</a>
 are used by agents to identify themselves,
 the principal they are acting on behalf of,
 their payment capabilities,
-their authorized scope of action or mission,
+their authorized scope of action,
 and their intended audience.
-Agents may need access to resources to accomplish their mission.
+Agents may need access to resources to accomplish their tasks.
 This specification describes how an agent can present a KYAPay token
 to obtain an OAuth access token granting access to a resource
-that it needs to accomplish its mission.<a href="#section-1-1" class="pilcrow">¶</a></p>
+that it needs to accomplish its task.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <div id="use-cases-for-kyapay-token-exchange">
 <section id="section-1.1">
         <h3 id="name-use-cases-for-kyapay-token-">
@@ -1279,7 +1282,7 @@ and extracts claims associated with the human principal, such as email addresses
 The authorization server then performs a token exchange,
 swapping the KYA token for a standard OAuth Access Token,
 which the agent subsequently uses to interact with the target service.
-Crucially, this architecture allows the service to know
+This architecture allows the service to know
 that the agent is acting on behalf of the user,
 making it possible to differentiate between
 direct, human-present sessions and human-initiated, agentic sessions
@@ -1287,7 +1290,6 @@ for authorization, auditing, and security purposes.<a href="#section-1.1-1" clas
 <p id="section-1.1-2">One example use case is to exchange a KYAPay token for an OAuth access token
 for a Model Context Protocol <span>[<a href="#MCP" class="cite xref">MCP</a>]</span> service
 when the agent needs to use the MCP service to accomplish its goals.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
-<p id="section-1.1-3">Early production deployments of KYAPay tokens are described at https://kyapay.org.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1372,11 +1374,10 @@ which may include dynamic account creation.<a href="#section-3-4.6.1" class="pil
           <p id="section-3-4.8.1">The resource responds to the resource request providing the requested information.<a href="#section-3-4.8.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
-<p id="section-3-5">Note that the ability to use information in the KYAPay token
-to dynamically provision access to the resource by the agent is critical
-to enable seamless agentic access to resources for the user.
-This obviates the need to pre-provision an account for the user at every resource
-that their agent might access -- a process that would not scale.<a href="#section-3-5" class="pilcrow">¶</a></p>
+<p id="section-3-5">Using information in the KYAPay token
+to provision access to the resource dynamically
+means that no account needs to be pre-provisioned for the user at each resource
+that their agent might access.<a href="#section-3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="direct-kyapay-token-exchange-method">
@@ -1406,7 +1407,7 @@ so the Client ID always has four parts separated by "|".<a href="#section-4-2" c
 <p id="section-4-3">An example such Client ID value is:<a href="#section-4-3" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-4-4">
 <pre>
-kyapay:https://app.skyfire.xyz|https://app.skyfire.xyz|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
+kyapay:https://issuer.example.com|https://issuer.example.com|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
 </pre><a href="#section-4-4" class="pilcrow">¶</a>
 </div>
 <p id="section-4-5">This requires the authorization server to recognize and accept these Client IDs
@@ -1463,7 +1464,7 @@ Host: as.example.com
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=urn:ietf:params:oauth:grant-type:token-exchange
-&amp;client_id=kyapay:https://app.skyfire.xyz|https://app.skyfire.xyz|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
+&amp;client_id=kyapay:https://issuer.example.com|https://issuer.example.com|a283ced5-95be-4abe-81aa-51552e8876ad|7d889702-7b6a-46cb-9bdd-10e83d17b18d
 &amp;subject_token=*KYAPay Token*
 &amp;subject_token_type=urn:ietf:params:oauth:token-type:kyapay
 &amp;resource=https://mcp.acme.example/
@@ -1484,7 +1485,8 @@ This method uses the CIMD URL as the Client ID.<a href="#section-5-1" class="pil
 (Client Authentication),
 clients that are capable of maintaining private key material and
 performing client authentication <span class="bcp14">SHOULD</span> do so with an acceptable
-method, such as the private_key_jwt <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> <span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span> client authentication method.
+method, such as the private_key_jwt <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> <span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span> client authentication method,
+as updated by <span>[<a href="#RFC10070" class="cite xref">RFC10070</a>]</span>.
 Otherwise, the "none" client authentication method <span>[<a href="#RFC7591" class="cite xref">RFC7591</a>]</span> is used,
 and the <code>client_id</code> parameter is the CIMD URL.<a href="#section-5-2" class="pilcrow">¶</a></p>
 <p id="section-5-3">The token exchange uses <span>[<a href="#RFC8693" class="cite xref">RFC8693</a>]</span> and is performed as follows:<a href="#section-5-3" class="pilcrow">¶</a></p>
@@ -1606,31 +1608,31 @@ so this applies only to clients that publish or register metadata.<a href="#sect
 <pre>
 {
   "env": "production",
-  "ori": "https://app.skyfire.xyz",
-  "itg": "cursor-agent",
+  "ori": "https://issuer.example.com",
+  "itg": "example-agent",
   "tsi": "886eef79-4d90-4b8d-81f0-ce5c6c7dac13",
-  "tdm": "auth101.dev",
+  "tdm": "mcp.acme.example",
   "hid": {
     "id": "ed0f64ef-3c7b-4df2-8d91-db3c4fb8c80b",
-    "email": "example@skyfire.xyz",
-    "verifier": "https://app.skyfire.xyz",
+    "email": "user@example.com",
+    "verifier": "https://issuer.example.com",
     "verified": true
   },
   "aid": {
     "id": "7d889702-7b6a-46cb-9bdd-10e83d17b18d",
     "name": "Buyer 1",
-    "creation_ip": "12.50.206.98"
+    "creation_ip": "198.51.100.7"
   },
   "apd": {
     "id": "a283ced5-95be-4abe-81aa-51552e8876ad",
-    "name": "E2E Test Org 1",
-    "email": "example@skyfire.xyz",
-    "verifier": "https://app.skyfire.xyz",
+    "name": "Example Agent Platform",
+    "email": "platform@example.com",
+    "verifier": "https://issuer.example.com",
     "verified": true
   },
   "scope": "xyz pdq",
   "iat": 1782245616,
-  "iss": "https://app.skyfire.xyz",
+  "iss": "https://issuer.example.com",
   "jti": "019ef61d-eb8f-759b-9302-d998b294fcc9",
   "aud": "886eef79-4d90-4b8d-81f0-ce5c6c7dac13",
   "sub": "8fa1438f-8dd0-4e91-abb8-888cdbeb6d5d",
@@ -1779,7 +1781,7 @@ KYAPay token issuers that can be used with this authorization server<a href="#se
 <dd class="break"></dd>
 <dt id="I-D.skyfire-oauth-kyapay-token">[I-D.skyfire-oauth-kyapay-token]</dt>
         <dd>
-<span class="refAuthor">Agarwal, A.</span> and <span class="refAuthor">M. B. Jones</span>, <span class="refTitle">"KYAPay Token"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-kyapay-token-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token-03">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token-03</a>&gt;</span>. </dd>
+<span class="refAuthor">Agarwal, A.</span> and <span class="refAuthor">M. B. Jones</span>, <span class="refTitle">"KYAPay Token"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-kyapay-token-04</span>, <time datetime="2026-11-15" class="refDate">15 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token-04">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token-04</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -1854,67 +1856,88 @@ KYAPay token issuers that can be used with this authorization server<a href="#se
         <dd>
 <span class="refAuthor">Richer, J., Ed.</span>, <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Machulak, M.</span>, and <span class="refAuthor">P. Hunt</span>, <span class="refTitle">"OAuth 2.0 Dynamic Client Registration Protocol"</span>, <span class="seriesInfo">RFC 7591</span>, <span class="seriesInfo">DOI 10.17487/RFC7591</span>, <time datetime="2015-07" class="refDate">July 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7591">https://www.rfc-editor.org/rfc/rfc7591</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC7942">[RFC7942]</dt>
+        <dd>
+<span class="refAuthor">Sheffer, Y.</span> and <span class="refAuthor">A. Farrel</span>, <span class="refTitle">"Improving Awareness of Running Code: The Implementation Status Section"</span>, <span class="seriesInfo">BCP 205</span>, <span class="seriesInfo">RFC 7942</span>, <span class="seriesInfo">DOI 10.17487/RFC7942</span>, <time datetime="2016-07" class="refDate">July 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7942">https://www.rfc-editor.org/rfc/rfc7942</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC9449">[RFC9449]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Fett, D.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Lodderstedt, T.</span>, <span class="refAuthor">Jones, M.</span>, and <span class="refAuthor">D. Waite</span>, <span class="refTitle">"OAuth 2.0 Demonstrating Proof of Possession (DPoP)"</span>, <span class="seriesInfo">RFC 9449</span>, <span class="seriesInfo">DOI 10.17487/RFC9449</span>, <time datetime="2023-09" class="refDate">September 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9449">https://www.rfc-editor.org/rfc/rfc9449</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10070">[RFC10070]</dt>
+      <dd>
+<span class="refAuthor">Jones, M.B.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Mortimore, C.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants"</span>, <span class="seriesInfo">RFC 10070</span>, <span class="seriesInfo">DOI 10.17487/RFC10070</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10070">https://www.rfc-editor.org/rfc/rfc10070</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
 </div>
 </section>
 </div>
-<div id="document-history">
+<div id="implementation-status">
 <section id="appendix-A">
+      <h2 id="name-implementation-status">
+<a href="#name-implementation-status" class="section-name selfRef">Implementation Status</a>
+      </h2>
+<p id="appendix-A-1">[[ to be removed by the RFC Editor before publication as an RFC ]]<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-2">This section records known implementations, as described in <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>.
+Early production deployments of KYAPay tokens are described at https://kyapay.org.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="document-history">
+<section id="appendix-B">
       <h2 id="name-document-history">
 <a href="#name-document-history" class="section-name selfRef">Document History</a>
       </h2>
-<p id="appendix-A-1">[[ to be removed by the RFC Editor before publication as an RFC ]]<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<p id="appendix-A-2">-03<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+<p id="appendix-B-1">[[ to be removed by the RFC Editor before publication as an RFC ]]<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-B-2">-03<a href="#appendix-B-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-A-3.1">
-          <p id="appendix-A-3.1.1">Updated the Client ID Metadata Document section reference for -03.<a href="#appendix-A-3.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B-3.1">
+          <p id="appendix-B-3.1.1">Updated the Client ID Metadata Document section reference for -03.<a href="#appendix-B-3.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-A-3.2">
-          <p id="appendix-A-3.2.1">Added the required <code>hid.id</code> sub-claim to the example KYAPay token.<a href="#appendix-A-3.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-3.2">
+          <p id="appendix-B-3.2.1">Added the required <code>hid.id</code> sub-claim to the example KYAPay token.<a href="#appendix-B-3.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-A-3.3">
-          <p id="appendix-A-3.3.1">Removed the case of a KYAPay token with no <code>apd</code> claim from the direct method's Client ID, since <code>apd</code> is <span class="bcp14">REQUIRED</span> in KYA and KYA-PAY tokens.<a href="#appendix-A-3.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-3.3">
+          <p id="appendix-B-3.3.1">Removed the case of a KYAPay token with no <code>apd</code> claim from the direct method's Client ID, since <code>apd</code> is <span class="bcp14">REQUIRED</span> in KYA and KYA-PAY tokens.<a href="#appendix-B-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-B-3.4">
+          <p id="appendix-B-3.4.1">Cited RFC 10070, which updates the audience rules of RFC 7523 for private_key_jwt client authentication.<a href="#appendix-B-3.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-A-4">-02<a href="#appendix-A-4" class="pilcrow">¶</a></p>
+<p id="appendix-B-4">-02<a href="#appendix-B-4" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-A-5.1">
-          <p id="appendix-A-5.1.1">Reworked to use OAuth 2.0 Token Exchange <span>[<a href="#RFC8693" class="cite xref">RFC8693</a>]</span>.
+<li class="normal" id="appendix-B-5.1">
+          <p id="appendix-B-5.1.1">Reworked to use OAuth 2.0 Token Exchange <span>[<a href="#RFC8693" class="cite xref">RFC8693</a>]</span>.
 Both direct exchange of a KYAPay token for an access token
-and token exchange for a client using CIMD are defined.<a href="#appendix-A-5.1.1" class="pilcrow">¶</a></p>
+and token exchange for a client using CIMD are defined.<a href="#appendix-B-5.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-A-5.2">
-          <p id="appendix-A-5.2.1">Defined the <code>urn:ietf:params:oauth:grant-profile:kyapay</code> authorization grant profile
+        <li class="normal" id="appendix-B-5.2">
+          <p id="appendix-B-5.2.1">Defined the <code>urn:ietf:params:oauth:grant-profile:kyapay</code> authorization grant profile
 for authorization server and client metadata,
-and the optional <code>kyapay_issuers_supported</code> authorization server metadata parameter.<a href="#appendix-A-5.2.1" class="pilcrow">¶</a></p>
+and the optional <code>kyapay_issuers_supported</code> authorization server metadata parameter.<a href="#appendix-B-5.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-A-5.3">
-          <p id="appendix-A-5.3.1">Registered the <code>urn:ietf:params:oauth:token-type:kyapay</code> token type,
+        <li class="normal" id="appendix-B-5.3">
+          <p id="appendix-B-5.3.1">Registered the <code>urn:ietf:params:oauth:token-type:kyapay</code> token type,
 the <code>urn:ietf:params:oauth:grant-profile:kyapay</code> grant profile,
-and the <code>kyapay_issuers_supported</code> metadata parameter.<a href="#appendix-A-5.3.1" class="pilcrow">¶</a></p>
+and the <code>kyapay_issuers_supported</code> metadata parameter.<a href="#appendix-B-5.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-A-6">-01<a href="#appendix-A-6" class="pilcrow">¶</a></p>
+<p id="appendix-B-6">-01<a href="#appendix-B-6" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-A-7.1">
-          <p id="appendix-A-7.1.1">Added Abhishek Hingnikar and Jeffrey Hickman as authors.<a href="#appendix-A-7.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B-7.1">
+          <p id="appendix-B-7.1.1">Added Abhishek Hingnikar and Jeffrey Hickman as authors.<a href="#appendix-B-7.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-A-8">-00<a href="#appendix-A-8" class="pilcrow">¶</a></p>
+<p id="appendix-B-8">-00<a href="#appendix-B-8" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-A-9.1">
-          <p id="appendix-A-9.1.1">Initial draft.<a href="#appendix-A-9.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B-9.1">
+          <p id="appendix-B-9.1.1">Initial draft.<a href="#appendix-B-9.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="contributors">
-<section id="appendix-B">
+<section id="appendix-C">
       <h2 id="name-contributors">
 <a href="#name-contributors" class="section-name selfRef">Contributors</a>
       </h2>
@@ -1925,7 +1948,7 @@ and the <code>kyapay_issuers_supported</code> metadata parameter.<a href="#appen
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-C">
+<section id="appendix-D">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
