@@ -92,6 +92,7 @@ Table of Contents
      12.1.  Normative References
      12.2.  Informative References
    Implementation Status
+   Acknowledgments
    Document History
    Contributors
    Authors' Addresses
@@ -611,9 +612,18 @@ Implementation Status
    [RFC7942].  Early production deployments of KYAPay tokens are
    described at https://kyapay.org.
 
+Acknowledgments
+
+   We would like to thank Philippe Dellaert, and Jean Diaconu for their
+   contributions to the specification.
+
 Document History
 
    [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+   -04
+
+   *  Replaced pitch language with engineering language.
 
    -03
 
