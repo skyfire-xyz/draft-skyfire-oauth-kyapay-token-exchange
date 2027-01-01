@@ -499,7 +499,6 @@ established by {{RFC8414}}.
 
 --- back
 
-
 # Implementation Status
 {: numbered="false"}
 
@@ -508,10 +507,25 @@ established by {{RFC8414}}.
 This section records known implementations, as described in {{RFC7942}}.
 Early production deployments of KYAPay tokens are described at https://kyapay.org.
 
+
+# Acknowledgments
+{: numbered="false"}
+
+We would like to thank
+Philippe Dellaert,
+and
+Jean Diaconu
+for their contributions to the specification.
+
+
 # Document History
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-04
+
+* Replaced pitch language with engineering language.
 
 -03
 
